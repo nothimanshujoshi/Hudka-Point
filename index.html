@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentic Kumaoni Hudka | Hudka Point</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Luxury E-Commerce Palette --- */
+        :root {
+            --bg-page: #FDFBF7; /* Warm Ivory */
+            --bg-element: #FFFFFF;
+            --primary: #8B1E0F; /* Royal Crimson / Deep Red */
+            --primary-hover: #6A150A;
+            --text-dark: #1A1A1A;
+            --text-gray: #666666;
+            --border: #E5E0D8;
+            --gold: #C5A059;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            padding-bottom: 80px;
+        }
+
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .signature { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--primary); margin-top: 15px; }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 4%; }
+
+        /* --- Announcement Bar --- */
+        .announcement { background-color: var(--primary); color: #fff; text-align: center; padding: 10px; font-size: 0.8rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; }
+
+        /* --- Header --- */
+        header { background: rgba(253, 251, 247, 0.98); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .cart-wrapper { position: relative; cursor: pointer; font-size: 1.4rem; color: var(--text-dark); transition: var(--transition); }
+        .cart-wrapper:hover { color: var(--primary); }
+        .cart-dot { position: absolute; top: -5px; right: -8px; background: var(--gold); width: 18px; height: 18px; border-radius: 50%; color: #fff; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        /* --- 1. GRAND HERO SECTION --- */
+        .hero { height: 90vh; min-height: 600px; background: linear-gradient(rgba(26, 26, 26, 0.5), rgba(139, 30, 15, 0.7)), url('https://himalayandreamtreks.in/wp-content/uploads/2025/07/Chanchari_dance.webp') center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; margin-bottom: 60px; }
+        .hero-content { max-width: 800px; padding: 0 20px; }
+        .hero-subtitle { font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; font-weight: 600; }
+        .hero h1 { font-size: 4.5rem; line-height: 1.1; margin-bottom: 25px; text-shadow: 2px 2px 15px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.2rem; margin-bottom: 40px; color: #f0f0f0; font-weight: 300; }
+        .btn-hero { background: var(--gold); color: #fff; padding: 18px 40px; font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; transition: var(--transition); }
+        .btn-hero:hover { background: #b08d4b; transform: translateY(-3px); }
+
+        /* --- 2. PRODUCT BUY BOX --- */
+        .product-main { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; margin-bottom: 80px; padding-top: 40px; }
+        .product-gallery { display: flex; gap: 20px; position: sticky; top: 100px; height: max-content; }
+        .thumbnails { display: flex; flex-direction: column; gap: 15px; width: 80px; }
+        .thumb { width: 80px; height: 80px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; object-fit: cover; transition: var(--transition); background: #fff; }
+        .thumb.active, .thumb:hover { border: 2px solid var(--primary); }
+        .main-image-container { flex-grow: 1; background: var(--bg-element); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; aspect-ratio: 4/5; position: relative; }
+        .main-image-container img { width: 100%; height: 100%; object-fit: cover; }
+        .badge-bestseller { position: absolute; top: 20px; left: 20px; background: var(--gold); color: #fff; padding: 5px 12px; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border-radius: 3px; }
+
+        .product-info h2 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 15px; }
+        .reviews { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 0.9rem; }
+        .reviews .stars { color: var(--gold); }
+        .reviews a { color: var(--text-gray); text-decoration: underline; }
+        .price-section { margin-bottom: 25px; display: flex; align-items: center; gap: 15px; }
+        .current-price { font-size: 2rem; font-weight: 600; color: var(--primary); }
+        .old-price { font-size: 1.2rem; color: var(--text-gray); text-decoration: line-through; }
+        .save-tag { background: #FDE8E8; color: var(--primary); padding: 4px 10px; font-size: 0.8rem; font-weight: 600; border-radius: 4px; }
+
+        .action-row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .qty-selector { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-element); width: 120px; }
+        .qty-btn { width: 40px; height: 50px; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-dark); }
+        .qty-input { width: 40px; height: 50px; text-align: center; border: none; font-size: 1rem; font-weight: 600; background: none; pointer-events: none; }
+        .btn-add { flex-grow: 1; background: var(--bg-element); border: 1px solid var(--primary); color: var(--primary); font-size: 1rem; font-weight: 600; border-radius: 6px; cursor: pointer; transition: var(--transition); }
+        .btn-add:hover { background: var(--primary); color: #fff; }
+        .btn-buy { width: 100%; height: 54px; background: var(--primary); color: #fff; border: none; font-size: 1rem; font-weight: 600; border-radius: 6px; cursor: pointer; transition: var(--transition); margin-bottom: 30px; }
+        .btn-buy:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(139, 30, 15, 0.2); }
+
+        .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+        .trust-item i { font-size: 1.5rem; color: var(--gold); margin-bottom: 8px; }
+        .trust-item p { font-size: 0.75rem; font-weight: 600; color: var(--text-gray); text-transform: uppercase; }
+
+        .accordion { border-bottom: 1px solid var(--border); }
+        .accordion-header { width: 100%; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; background: none; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; color: var(--text-dark); }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; font-size: 0.95rem; color: var(--text-gray); line-height: 1.7; }
+        .accordion.active .accordion-content { max-height: 300px; padding-bottom: 20px; }
+        .accordion.active .accordion-header i { transform: rotate(180deg); color: var(--primary); }
+
+        /* --- 3. CRAFTSMANSHIP FEATURES --- */
+        .features-section { padding: 80px 0; background-color: var(--bg-element); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; text-align: center; }
+        .feature-box i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+        .feature-box h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .feature-box p { color: var(--text-gray); font-size: 0.95rem; }
+
+        /* --- 4. NEW: BRAND & FOUNDER SECTION --- */
+        .founder-section { padding: 100px 0; background: var(--bg-page); }
+        .founder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .founder-image { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.05); aspect-ratio: 4/5; position: relative; }
+        .founder-image img { width: 100%; height: 100%; object-fit: cover; }
+        .founder-content h2 { font-size: 2.8rem; margin-bottom: 20px; color: var(--text-dark); line-height: 1.2; }
+        .founder-content p { color: var(--text-gray); font-size: 1.05rem; margin-bottom: 20px; line-height: 1.8; }
+        .founder-quote { padding-left: 20px; border-left: 3px solid var(--primary); font-style: italic; font-size: 1.1rem; color: var(--text-dark); margin: 30px 0; }
+
+        /* --- 5. RICH BANNER --- */
+        .rich-banner { width: 100%; height: 500px; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://blog.byoh.in/wp-content/uploads/2016/04/music.jpg?q=80&w=2070&auto=format&fit=crop') center/cover fixed; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+        .rich-banner h2 { font-size: 3rem; margin-bottom: 15px; color: var(--gold); }
+        .rich-banner p { font-size: 1.1rem; max-width: 600px; margin: 0 auto; opacity: 0.9; }
+
+        /* --- 6. SOCIAL PROOF / REVIEWS --- */
+        .reviews-section { padding: 100px 0; background: var(--bg-page); }
+        .reviews-section h2 { text-align: center; font-size: 2.5rem; margin-bottom: 50px; }
+        .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .review-card { background: var(--bg-element); padding: 30px; border: 1px solid var(--border); border-radius: 8px; }
+        .review-card .stars { color: var(--gold); margin-bottom: 15px; }
+        .review-card p { font-style: italic; color: var(--text-gray); font-size: 0.95rem; margin-bottom: 15px; }
+        .review-card h4 { font-size: 1rem; color: var(--text-dark); }
+        .verified { font-size: 0.8rem; color: #2E5C31; font-weight: 600; margin-top: 5px; display: flex; align-items: center; gap: 5px;}
+
+        /* --- Footer --- */
+        footer { background: var(--text-dark); color: #fff; padding: 60px 0 30px; text-align: center; }
+        footer .logo { justify-content: center; color: #fff; margin-bottom: 20px; }
+
+        /* --- Sticky Checkout & Cart --- */
+        .sticky-checkout { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; border-top: 1px solid var(--border); padding: 15px 0; box-shadow: 0 -5px 20px rgba(0,0,0,0.05); transform: translateY(100%); transition: transform 0.4s ease; z-index: 99; }
+        .sticky-checkout.visible { transform: translateY(0); }
+        .sticky-inner { display: flex; justify-content: space-between; align-items: center; }
+        .sticky-info { display: flex; align-items: center; gap: 15px; }
+        .sticky-img { width: 50px; height: 50px; border-radius: 4px; object-fit: cover; }
+        
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .cart-overlay.active { opacity: 1; visibility: visible; }
+        .side-cart { position: fixed; top: 0; right: -400px; width: 100%; max-width: 400px; height: 100%; background: #fff; z-index: 1001; transition: right 0.4s ease; display: flex; flex-direction: column; }
+        .side-cart.active { right: 0; }
+        .cart-head { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .cart-body-content { flex-grow: 1; padding: 20px; overflow-y: auto; }
+        .cart-foot { padding: 20px; border-top: 1px solid var(--border); background: #fafafa; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 3rem; }
+            .product-main { grid-template-columns: 1fr; gap: 30px; }
+            .product-gallery { position: relative; top: 0; flex-direction: column-reverse; }
+            .thumbnails { flex-direction: row; width: 100%; overflow-x: auto; }
+            .main-image-container { aspect-ratio: 1/1; }
+            .features-grid, .founder-grid, .review-grid { grid-template-columns: 1fr; }
+            .founder-grid { flex-direction: column-reverse; display: flex; }
+            .sticky-info { display: none; }
+            .sticky-inner .btn-buy { margin: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement">
+        🔥 FREE PREPAID SHIPPING ACROSS INDIA 🔥
+    </div>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo serif"><i class="fa-solid fa-drum"></i> Hudka Point</a>
+            <div class="cart-wrapper" onclick="toggleCart()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <div class="cart-dot" id="cartCount">0</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-subtitle">Preserving The Heritage</div>
+            <h1 class="serif">The Soul of Uttarakhand</h1>
+            <p>Authentic, hand-carved Kumaoni Hudka instruments crafted by generational artisans. Bring the heartbeat of the Himalayas into your hands.</p>
+            <a href="#shop" class="btn-hero">Shop The Collection</a>
+        </div>
+    </section>
+
+    <main class="container product-main" id="shop">
+        
+        <div class="product-gallery">
+            <div class="thumbnails">
+                <img src="https://uttarakhandhaat.com/wp-content/uploads/2021/03/IMG20230523152621.jpg?q=80&w=500&auto=format&fit=crop" class="thumb active" onclick="changeImage(this)">
+                <img src="https://uttarakhandhaat.com/wp-content/uploads/2021/03/IMG20230523152629.jpg?q=80&w=500&auto=format&fit=crop" class="thumb" onclick="changeImage(this)">
+                <img src="https://uttarakhandhaat.com/wp-content/uploads/2021/03/IMG20230523152641.jpg?q=80&w=500&auto=format&fit=crop" class="thumb" onclick="changeImage(this)">
+            </div>
+            <div class="main-image-container">
+                <div class="badge-bestseller">Best Seller</div>
+                <img id="mainImg" src="https://uttarakhandhaat.com/wp-content/uploads/2021/03/IMG20230523152621.jpg?q=80&w=1000&auto=format&fit=crop" alt="Kumaoni Hudka">
+            </div>
+        </div>
+
+        <div class="product-info">
+            <h2 class="serif">The Authentic Kumaoni Hudka</h2>
+            
+            <div class="reviews">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <a href="#reviews">4.9/5 (128 Reviews)</a>
+            </div>
+
+            <div class="price-section">
+                <span class="current-price">Rs. 3,499.00</span>
+                <span class="old-price">Rs. 4,999.00</span>
+                <span class="save-tag">Save 30%</span>
+            </div>
+
+            <div class="action-row">
+                <div class="qty-selector">
+                    <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                    <input type="text" class="qty-input" id="qtyInput" value="1" readonly>
+                    <button class="qty-btn" onclick="updateQty(1)">+</button>
+                </div>
+                <button class="btn-add" onclick="toggleCart()">Add to Cart</button>
+            </div>
+            <button class="btn-buy" id="triggerBtn" onclick="alert('Proceed to Checkout...')">Buy It Now</button>
+
+            <div class="trust-grid">
+                <div class="trust-item"><i class="fa-solid fa-hand-holding-heart"></i><p>Handcrafted<br>In Uttarakhand</p></div>
+                <div class="trust-item"><i class="fa-solid fa-box-open"></i><p>Premium<br>Packaging</p></div>
+                <div class="trust-item"><i class="fa-solid fa-shield-halved"></i><p>100% Secure<br>Checkout</p></div>
+            </div>
+
+            <div class="accordion active">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    Description <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    Experience the raw, untamed rhythm of the Himalayas. Built to exact traditional dimensions, the dynamic leather tension ropes allow you to bend the pitch on the fly, delivering that signature, emotive folk sound.
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    Materials & Specs <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <ul>
+                        <li style="margin-bottom: 8px;"><b>Wood:</b> Sustainably sourced Himalayan Toon Wood.</li>
+                        <li style="margin-bottom: 8px;"><b>Head:</b> Treated natural goat skin for deep resonance.</li>
+                        <li><b>Tension:</b> Traditional hand-woven leather and cotton ropes.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="features-section">
+        <div class="container features-grid">
+            <div class="feature-box">
+                <i class="fa-solid fa-hammer"></i>
+                <h3 class="serif">Generational Craft</h3>
+                <p>No mass production. Each Hudka takes days to carve, sand, and tune by hands that have practiced this craft for generations.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <h3 class="serif">Studio Grade Tone</h3>
+                <p>The internal hourglass chamber is shaped to eliminate harsh frequencies, leaving a warm, punchy bass ideal for recording.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-hands"></i>
+                <h3 class="serif">Dynamic Pitch</h3>
+                <p>Woven with traditional techniques, the tension ropes respond instantly to your grip, making the drum "talk" to the audience.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="founder-section">
+        <div class="container founder-grid">
+            <div class="founder-content">
+                <p style="color: var(--primary); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">Our Mission</p>
+                <h2 class="serif">The Vision Behind Hudka Point</h2>
+                <p>The Kumaoni language, art, and music have echoed through the mountains for centuries. But in a fast-paced world, these authentic voices are at risk of fading away. Hudka Point was born out of a deep-rooted desire to protect and celebrate this rich heritage.</p>
+                <p>We work directly with local Himalayan artisans, ensuring that every instrument crafted not only delivers professional-grade sound for today's artists but also provides a sustainable livelihood for the craftsmen who keep our traditions alive.</p>
+                
+                <div class="founder-quote">
+                    "Every Hudka we craft is not just an instrument, it is a piece of Uttarakhand's soul. It's about keeping the rhythm of our ancestors alive for the next generation."
+                </div>
+
+                <div class="signature">Ajay Mishra</div>
+                <p style="font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-top: 5px;">Founder, Hudka Point</p>
+            </div>
+            <div class="founder-image">
+                <img src="https://yt3.googleusercontent.com/m5UTbkIfoloLgGVFqNgo1pPT8NPOjbY2q3LgQvnOmhz7_JwcLSgRJBNTeFb8l8eDw-CUoKIV8w=s900-c-k-c0x00ffffff-no-rj?q=80&w=1000&auto=format&fit=crop" alt="Ajay Vocal - Founder">
+            </div>
+        </div>
+    </section>
+
+    <section class="rich-banner">
+        <div>
+            <h2 class="serif">The Heartbeat of the Mountains</h2>
+            <p>From sacred rituals to grand harvest celebrations, its unique shape and variable pitch carry the authentic spirit of the Himalayas straight to your fingertips.</p>
+        </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <h2 class="serif">Loved by Folk Artists Across India</h2>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"The tension ropes offer the exact 'talking' sound I need for my performances. Pure quality."</p>
+                    <h4 class="serif">Neeraj B.</h4>
+                    <span class="verified"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"The wood finish is premium and the sound cuts right through the mix in my studio recordings."</p>
+                    <h4 class="serif">Ajay V.</h4>
+                    <span class="verified"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"Arrived perfectly packed in Mumbai. It feels like holding a piece of Uttarakhand in my hands."</p>
+                    <h4 class="serif">Rohit J.</h4>
+                    <span class="verified"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 class="serif" style="color: var(--gold); margin-bottom: 10px;">Hudka Point</h2>
+            <p style="margin-bottom: 20px; color: #aaa; font-size: 0.9rem;">Preserving the rhythm of Uttarakhand.</p>
+            <div style="font-size: 1.5rem; display: flex; gap: 15px; justify-content: center; margin-bottom: 20px;">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <i class="fa-brands fa-google-pay"></i>
+            </div>
+            <p style="font-size: 0.8rem; color: #666;">&copy; 2026 Hudka Point Official. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="sticky-checkout" id="stickyCheckout">
+        <div class="container sticky-inner">
+            <div class="sticky-info">
+                <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?q=80&w=100&auto=format&fit=crop" class="sticky-img">
+                <div>
+                    <h4 style="font-size: 0.95rem;">Authentic Kumaoni Hudka</h4>
+                    <p style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">Rs. 3,499.00</p>
+                </div>
+            </div>
+            <button class="btn-buy" style="margin: 0; width: 250px;" onclick="toggleCart()">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="side-cart" id="sideCart">
+        <div class="cart-head">
+            <h2 class="serif" style="font-size: 1.3rem;">Shopping Cart</h2>
+            <i class="fa-solid fa-xmark" style="cursor:pointer; font-size:1.2rem;" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-body-content">
+            <div style="display:flex; gap:15px; border-bottom:1px solid var(--border); padding-bottom:15px;">
+                <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?q=80&w=100&auto=format&fit=crop" style="width:80px; height:80px; border-radius:6px; object-fit:cover;">
+                <div style="flex-grow:1;">
+                    <h4 style="font-size:0.95rem;">Kumaoni Hudka</h4>
+                    <p style="color: var(--text-gray); font-size: 0.8rem; margin: 4px 0;">Qty: 1</p>
+                    <p style="color: var(--primary); font-weight:600;">Rs. 3,499.00</p>
+                </div>
+            </div>
+        </div>
+        <div class="cart-foot">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.1rem; margin-bottom:15px;">
+                <span>Subtotal</span>
+                <span>Rs. 3,499.00</span>
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-gray); text-align:center; margin-bottom:15px;">Taxes and shipping calculated at checkout</p>
+            <button class="btn-buy" style="margin:0;" onclick="alert('Redirecting to Payment Gateway...')">Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // Image Gallery Swapper
+        function changeImage(element) {
+            document.getElementById('mainImg').src = element.src;
+            document.querySelectorAll('.thumb').forEach(th => th.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Accordion Toggle
+        function toggleAccordion(element) {
+            const parent = element.parentElement;
+            if (parent.classList.contains('active')) {
+                parent.classList.remove('active');
+            } else {
+                document.querySelectorAll('.accordion').forEach(acc => acc.classList.remove('active'));
+                parent.classList.add('active');
+            }
+        }
+
+        // Quantity Selector
+        let qty = 1;
+        function updateQty(change) {
+            qty += change;
+            if (qty < 1) qty = 1;
+            document.getElementById('qtyInput').value = qty;
+        }
+
+        // Cart Drawer
+        const cartOverlay = document.getElementById('cartOverlay');
+        const sideCart = document.getElementById('sideCart');
+        function toggleCart() {
+            cartOverlay.classList.toggle('active');
+            sideCart.classList.toggle('active');
+            if(sideCart.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+                document.getElementById('cartCount').innerText = '1';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Sticky Checkout Appear
+        const stickyCheckout = document.getElementById('stickyCheckout');
+        const triggerBtn = document.getElementById('triggerBtn');
+
+        window.addEventListener('scroll', () => {
+            const btnPos = triggerBtn.getBoundingClientRect().bottom;
+            if (btnPos < 0) {
+                stickyCheckout.classList.add('visible');
+            } else {
+                stickyCheckout.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
